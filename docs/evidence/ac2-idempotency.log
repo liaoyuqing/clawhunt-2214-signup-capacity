@@ -1,0 +1,14 @@
+﻿INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+backend=redis idempotency_key_prefix=probe-a95c0b
+attempt=1 http=201 replay=false signup_id=4f9d9d5d-b198-4a31-876e-efaca7190a37
+attempt=2 http=200 replay=true signup_id=4f9d9d5d-b198-4a31-876e-efaca7190a37
+attempt=3 http=200 replay=true signup_id=4f9d9d5d-b198-4a31-876e-efaca7190a37
+db_signups_for_event=1 distinct_signup_ids=1
+check first_created=PASS
+check replays_return_200=PASS
+check replay_header=PASS
+check one_signup_row=PASS
+check same_signup_id=PASS
+redis_keys_under_prefix=1
+AC2 RESULT: PASS

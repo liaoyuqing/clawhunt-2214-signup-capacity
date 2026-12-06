@@ -1,0 +1,15 @@
+﻿INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+requests=50 elapsed_seconds=21.86
+http_status={201: 50}
+confirmed=10 waitlisted=40
+db_signups total=50 confirmed=10 waitlisted=40
+waitlist_seq=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+tickets=10 unique_ticket_no=10
+check http_all_created=PASS
+check confirmed_exactly_ten=PASS
+check waitlisted_forty=PASS
+check waitlist_seq_contiguous=PASS
+check tickets_ten_unique=PASS
+check no_overbooking=PASS
+AC1 RESULT: PASS

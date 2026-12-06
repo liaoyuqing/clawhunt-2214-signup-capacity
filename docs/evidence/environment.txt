@@ -1,0 +1,24 @@
+﻿python=3.11.9
+platform=Windows-10-10.0.26300-SP0
+fastapi=0.115.6
+uvicorn=0.34.0
+SQLAlchemy=2.0.36
+psycopg=3.2.3
+alembic=1.14.0
+redis=6.4.0
+pydantic=2.10.4
+httpx=0.28.1
+anyio=4.15.1
+pytest=8.4.2
+postgres=PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.3.0 20230508 (Anolis OS 12.3.0-15), 64-bit
+default_transaction_isolation=read committed
+alembic_version=0001_signup_core
+indexes_on_signups:
+  ix_signups_event_status :: CREATE INDEX ix_signups_event_status ON public.signups USING btree (event_id, status)
+  ix_signups_member :: CREATE INDEX ix_signups_member ON public.signups USING btree (member_id)
+  ix_signups_org_id :: CREATE INDEX ix_signups_org_id ON public.signups USING btree (org_id)
+  ix_signups_site_id :: CREATE INDEX ix_signups_site_id ON public.signups USING btree (site_id)
+  signups_pkey :: CREATE UNIQUE INDEX signups_pkey ON public.signups USING btree (id)
+  uq_signups_active_member :: CREATE UNIQUE INDEX uq_signups_active_member ON public.signups USING btree (event_id, member_id) WHERE (((status)::text = ANY ((ARRAY['confirmed'::character varying, 'waitlisted'::character varying, 'pending_review'::character varying])::text[])) AND (deleted_at IS NULL))
+  uq_signups_waitlist_seq :: CREATE UNIQUE INDEX uq_signups_waitlist_seq ON public.signups USING btree (event_id, waitlist_seq) WHERE (((status)::text = 'waitlisted'::text) AND (deleted_at IS NULL))
+redis_server=3.0.504
